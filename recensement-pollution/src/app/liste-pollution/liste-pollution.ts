@@ -10,10 +10,12 @@ import { Toast } from "primeng/toast";
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Image } from "primeng/image";
 import { ConfirmDialog } from 'primeng/confirmdialog';
+import { InputText } from 'primeng/inputtext';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-liste-pollution',
-  imports: [Card, CommonModule, Fieldset, ButtonModule, Toast, Image, ConfirmDialog],
+  imports: [Card, CommonModule, Fieldset, ButtonModule, Toast, Image, ConfirmDialog, InputText, FormsModule],
   templateUrl: './liste-pollution.html',
   styleUrl: './liste-pollution.css',
   providers: [MessageService, ConfirmationService]
@@ -24,6 +26,7 @@ export class ListePollution implements OnInit {
   @Output() selectedIdEditionEvent = new EventEmitter<string>();
 
   listePollution$?: Observable<Pollution[]>;
+  filtreTitre:string = '';
 
   constructor(private pollutionService : PollutionService, 
     private messageService: MessageService, 
@@ -33,6 +36,10 @@ export class ListePollution implements OnInit {
   ngOnInit() {
     this.listePollution$ = this.pollutionService.getAll();
     this.cdr.detectChanges();
+  }
+
+  filtrerParTitre() {
+    this.listePollution$ = this.pollutionService.getAllByTitre(this.filtreTitre);
   }
 
   deletePollution(event: Event, id: string) {
