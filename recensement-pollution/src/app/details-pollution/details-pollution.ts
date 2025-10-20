@@ -15,7 +15,7 @@ import { Fieldset } from "primeng/fieldset";
 })
 export class DetailsPollution {
   
-  @Input() pollutionId!:String;
+  @Input() pollutionId!:string;
 
   pollution$?: Observable<Pollution>;
 
