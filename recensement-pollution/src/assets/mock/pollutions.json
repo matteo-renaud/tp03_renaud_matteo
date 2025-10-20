@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fb809e49-4f03-47b9-8309-36ddb59edbb1",
+    "titre": "Pollution plastique sur la plage",
+    "typePollution": "Plastique",
+    "description": "De nombreux déchets plastiques retrouvés sur le sable après la tempête.",
+    "dateObservation": "2025-10-10T10:00:00Z",
+    "lieu": "Plage de Palavas-les-Flots",
+    "latitude": 43.5283,
+    "longitude": 3.9286
+  },
+  {
+    "id": "f334cd97-01d2-47b8-af8c-6d072c65c370",
+    "titre": "Émanations chimiques d'une usine",
+    "typePollution": "Chimique",
+    "description": "Odeur irritante et fumée suspecte sortant de l'usine.",
+    "dateObservation": "2025-10-05T15:30:00Z",
+    "lieu": "Zone industrielle de Fos-sur-Mer",
+    "latitude": 43.4361,
+    "longitude": 4.9442
+  },
+  {
+    "id": "0fddd777-d4ce-46c9-bfb4-85f85192714d",
+    "titre": "Dépôt sauvage en forêt",
+    "typePollution": "Dépôt sauvage",
+    "description": "Tas d’encombrants jetés illégalement en bord de chemin.",
+    "dateObservation": "2025-09-28T09:15:00Z",
+    "lieu": "Forêt de Fontainebleau",
+    "latitude": 48.4046,
+    "longitude": 2.7016
+  },
+  {
+    "id": "0eb775b4-6300-4fa2-82cd-f3a8b4a5bd80",
+    "titre": "Pollution de l’eau dans une rivière",
+    "typePollution": "Eau",
+    "description": "Eau trouble avec présence de poissons morts.",
+    "dateObservation": "2025-10-12T11:45:00Z",
+    "lieu": "Rivière La Durance",
+    "latitude": 43.9230,
+    "longitude": 5.0435
+  },
+  {
+    "id": "42e55672-0215-471b-998f-fa1d7bfcdaf6",
+    "titre": "Pic de pollution de l'air",
+    "typePollution": "Air",
+    "description": "Indices de pollution de l’air très élevés relevés par capteurs urbains.",
+    "dateObservation": "2025-10-01T08:00:00Z",
+    "lieu": "Lyon, centre-ville",
+    "latitude": 45.7640,
+    "longitude": 4.8357
+  }
+]

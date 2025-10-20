@@ -1,0 +1,32 @@
+<div *ngIf="pollution$ | async as pollution">
+
+    <p-card class="lg:col-6 lg:col-offset-3 shadow-4 col-12">
+        <ng-template #header>
+            <h1 class="text-center">{{pollution.titre}} </h1>                       
+        </ng-template>
+
+        <div class="col-12 grid">
+            <div class="col-6">
+                <p><span class="font-bold">Type pollution : </span>{{pollution.typePollution}}</p>
+                <p><span class="font-bold">Date observation : </span>{{pollution.dateObservation  | date:'dd/MM/yyyy' }}</p>
+                <p><span class="font-bold">Lieu : </span>{{pollution.lieu}}</p>
+            </div>
+            <div class="col-6">
+                @if(pollution.imageBase64 != null) {
+                    <p-image [src]="pollution.imageBase64" class="h-8rem w-6rem" preview></p-image>
+                }
+            </div>
+        </div>
+        
+        <p-fieldset legend="Description">
+            <p class="m-0">{{pollution.description}}</p>
+        </p-fieldset>
+            
+        <ng-template #footer class="p-0 m-0">
+            <div class="flex justify-content-end">
+                <p class="font-italic">Latitude : {{pollution.latitude}} / Longitude : {{pollution.longitude}}</p>
+            </div>
+        </ng-template>
+    </p-card>
+
+</div>

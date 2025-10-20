@@ -1,0 +1,102 @@
+<div class="w-full h-full flex">
+    <p-toast />
+    <p-card  class="text-center justify-content-center xl:col-6 xl:col-offset-3 shadow-4">  
+        <ng-template #header>
+            <h1>{{ isModeCreation ? 'Recenser une nouvelle pollution' : 'Modifier une pollution'}}</h1>
+        </ng-template>
+            
+        <form [formGroup]="formPollution" (ngSubmit)="onSubmit()">
+
+            <div class="grid grid-nogutter">
+
+                <div class="col-12 grid pb-2">
+                    <label class="col-12" for="titre">Titre*</label>
+                    <input pInputText type="text" class="col-12" name="titre" formControlName="titre" />
+                    @if (formPollution.get('titre')?.invalid && isSubmitted) {
+                        <p-message severity="error" variant="simple" size="small" class="col-12">Champ requis</p-message>
+                    }
+                </div>
+
+                <div class="col-12 flex justify-content-start">
+                    <label for="typePollution" class="align-self-center mr-2">Type pollution*</label>
+                    <div>
+                        <p-select formControlName="typePollution" 
+                        [options]="typesPollution"
+                        placeholder="Choisir un type de pollution"  />
+                        @if (formPollution.get('typePollution')?.invalid && isSubmitted) {
+                            <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis</p-message>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-12 grid pb-2">
+                    <label for="description" class="col-12">Description*</label>
+                    <textarea name="description" class="col-12" pTextarea formControlName="description" ></textarea>
+                    @if (formPollution.get('description')?.invalid && isSubmitted) {
+                        <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis</p-message>
+                    }
+                </div>
+
+                <div class="col-12 grid">
+
+                    <div class="col-12 lg:col-6 flex justify-content-between">
+                        <label for="date" class="align-self-center">Date*</label>
+                        <div>
+                            <p-datepicker name="date" formControlName="date" />
+                            @if (formPollution.get('date')?.invalid && isSubmitted) {
+                                <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis (date)</p-message>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-12 lg:col-6 flex justify-content-between">
+                        <label for="lieu" class="align-self-center">Lieu*</label>
+                        <div>
+                            <input name="lieu" type="text" pInputText formControlName="lieu" />
+                            @if (formPollution.get('lieu')?.invalid && isSubmitted) {
+                                <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis</p-message>                         
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-12 lg:col-6 flex justify-content-between">
+                        <label for="latitude" class="align-self-center">Latitude*</label>
+                        <div>
+                            <p-inputnumber name="latitude" formControlName="latitude" inputId="locale-user" [maxFractionDigits]="4" />
+                            @if (formPollution.get('latitude')?.invalid && isSubmitted) {
+                                <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis (nombre)</p-message>
+                            }  
+                        </div>
+                    </div>  
+
+                    <div class="col-12 lg:col-6 flex justify-content-between">
+                        <label for="longitude" class="align-self-center">Longitude*</label>
+                        <div>
+                            <p-inputnumber name="longitude" formControlName="longitude" inputId="locale-user" [maxFractionDigits]="4" />
+                            @if (formPollution.get('longitude')?.invalid && isSubmitted) {
+                                <p-message severity="error" variant="simple" size="small" class="col-12 m-0 p-0">Champ requis (nombre)</p-message>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 grid">
+                    <div class="col-6">
+                        <p-fileUpload name="image" mode="basic" [auto]="false"
+                            chooseLabel="Choisir une image" accept="image/*" maxFileSize="1000000"
+                            (onSelect)="onFileSelect($event)" />
+                    </div>
+                    <div class="col-6">
+                        @if(imageBase64Preview) {
+                            <p-image [src]="imageBase64Preview" class="h-5rem w-5rem" preview />
+                        }
+                    </div> 
+                </div>
+
+                <div class="col-12">
+                    <p-button label="{{ isModeCreation ? 'Déclarer la pollution' : 'Modifier la pollution'}}" type="submit" />
+                </div>
+            </div>
+        </form>
+    </p-card>
+</div>
